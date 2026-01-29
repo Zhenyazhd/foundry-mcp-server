@@ -1,9 +1,8 @@
 import * as path from "path";
-import * as os from "os";
 import * as fs from "fs/promises";
 import { checkHeimdallInstalled, HEIMDALL_NOT_INSTALLED_ERROR } from "../../utils/command.js";
+import { FOUNDRY_WORKSPACE_DIR } from "../../utils/workspace.js";
 
-export const HEIMDALL_DEFAULT_OUTPUT_PATH = "~/.mcp-foundry-workspace/heimdall-output/";
 export const DEFAULT_RPC_URL = "http://localhost:8545";
 
 export async function checkHeimdallOrError() {
@@ -22,10 +21,8 @@ export function getHeimdallOutputDir(customDir?: string): string {
     return customDir;
   }
   
-  // Default to ~/.mcp-foundry-workspace/heimdall-output
-  const homeDir = os.homedir();
-  const workspaceDir = path.join(homeDir, '.mcp-foundry-workspace');
-  return path.join(workspaceDir, 'heimdall-output');
+
+  return path.join(FOUNDRY_WORKSPACE_DIR, 'heimdall-output');
 }
 
 export async function ensureDirectoryExists(dirPath: string): Promise<void> {

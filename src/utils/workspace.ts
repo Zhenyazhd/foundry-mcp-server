@@ -1,9 +1,26 @@
 import * as fs from "fs/promises";
 import * as path from "path";
-import * as os from "os";
+import { fileURLToPath } from "url";
+import { dirname } from "path";
 import { executeCommand, FOUNDRY_PATHS } from "./command.js";
 
-export const FOUNDRY_WORKSPACE_DIR = path.join(os.homedir(), '.mcp-foundry-workspace');
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+function getWorkspaceDir(): string {
+  if (process.env.MCP_WORKSPACE_DIR) {
+    return process.env.MCP_WORKSPACE_DIR;
+  }
+
+  const distUtilsDir = __dirname; 
+  const distDir = path.dirname(distUtilsDir); 
+  const foundryMcpServerDir = path.dirname(distDir);
+  const agentDir = path.dirname(foundryMcpServerDir); 
+  return path.join(agentDir, 'WORKSPACE');
+}
+
+export const FOUNDRY_WORKSPACE_DIR = getWorkspaceDir();
 
 export async function ensureWorkspaceInitialized(): Promise<string> {
   try {
