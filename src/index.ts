@@ -28,7 +28,7 @@ Heimdall: Advanced EVM bytecode analysis toolkit (disassemble, decode, decompile
 File Management: Solidity file creation and workspace operations
 Utilities: Unit conversion, address computation, contract analysis
 
-Workspace: Persistent development environment at ~/.mcp-foundry-workspace
+Workspace: Persistent development environment at agent/WORKSPACE
 Networks: Supports local (Anvil) and remote EVM chains with automatic RPC resolution
 Security: Optional private key integration for transaction signing (development use)
 

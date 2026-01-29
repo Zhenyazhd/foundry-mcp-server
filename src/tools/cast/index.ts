@@ -4,6 +4,7 @@ import { registerCastSendTool } from "./send.js";
 import { registerCastBalanceTool } from "./balance.js";
 import { registerCastReceiptTool } from "./receipt.js";
 import { registerCastChainTool } from "./chain.js";
+import { registerCastRpcTool } from "./rpc.js";
 
 export function registerAllCastTools(server: McpServer): void {
   registerCastCallTool(server);
@@ -11,4 +12,5 @@ export function registerAllCastTools(server: McpServer): void {
   registerCastBalanceTool(server);
   registerCastReceiptTool(server);
   registerCastChainTool(server);
+  registerCastRpcTool(server);
 }
