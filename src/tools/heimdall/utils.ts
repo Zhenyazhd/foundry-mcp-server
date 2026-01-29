@@ -3,6 +3,7 @@ import * as fs from "fs/promises";
 import { checkHeimdallInstalled, HEIMDALL_NOT_INSTALLED_ERROR } from "../../utils/command.js";
 import { FOUNDRY_WORKSPACE_DIR } from "../../utils/workspace.js";
 
+export const HEIMDALL_DEFAULT_OUTPUT_PATH = path.join(FOUNDRY_WORKSPACE_DIR, 'heimdall-output');
 export const DEFAULT_RPC_URL = "http://localhost:8545";
 
 export async function checkHeimdallOrError() {
